@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="de-AT">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hausbesuche - Physio ASRAM Wien</title>
+    <meta name="description" content="Physiotherapie bei Ihnen zu Hause: Hausbesuche für BVA-Versicherte in Wien 1180.">
+    <style>
+        :root {
+            --paper: #faf9f6;
+            --cream: #f1eee5;
+            --sand: #ded5c4;
+            --white: #ffffff;
+            --ink: #142822;
+            --ink-soft: #34504a;
+            --muted: #66736f;
+            --muted-light: #7e8a86;
+            --teal: #00796b;
+            --teal-deep: #005f55;
+            --teal-ink: #006156;
+            --teal-bright: #68d8c9;
+            --border: #e3ddd0;
+            --dark: #023a34;
+            --dark-deep: #012a25;
+            --dark-soft: #075248;
+            --shadow-soft: 0 18px 45px rgba(20, 40, 34, 0.10);
+            --shadow-photo: 0 24px 70px rgba(20, 40, 34, 0.16);
+            --shadow-lift: 0 24px 55px rgba(20, 40, 34, 0.13);
+            --radius-lg: 18px;
+            --radius-xl: 28px;
+            --radius-pill: 999px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background: var(--paper);
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            font-size: 17px;
+            line-height: 1.7;
+            color: var(--muted);
+            background: var(--paper);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1,
+        h2,
+        h3,
+        p {
+            margin: 0;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: Georgia, "Times New Roman", serif;
+            color: var(--ink);
+            font-weight: 500;
+            line-height: 1.12;
+            letter-spacing: -0.01em;
+        }
+
+        em {
+            color: var(--teal-ink);
+            font-style: italic;
+        }
+
+        strong {
+            color: var(--ink);
+            font-weight: 650;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img,
+        svg {
+            display: block;
+        }
+
+        .container {
+            width: min(100% - 2.7rem, 76rem);
+            margin-inline: auto;
+        }
+
+        .site-header {
+            position: fixed;
+            inset: 0 0 auto;
+            z-index: 20;
+            padding: 1rem;
+            pointer-events: none;
+        }
+
+        .nav-pill {
+            pointer-events: auto;
+            width: min(100%, 76rem);
+            margin-inline: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: .72rem .78rem;
+            border: 1px solid rgba(255, 255, 255, .72);
+            border-radius: var(--radius-pill);
+            background: rgba(250, 249, 246, .86);
+            box-shadow: 0 1px 0 rgba(255, 255, 255, .65) inset, 0 14px 40px -18px rgba(26, 43, 39, .34);
+            backdrop-filter: blur(18px);
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: .7rem;
+            min-width: 0;
+        }
+
+        .brand-mark {
+            width: 2.45rem;
+            height: 2.45rem;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            color: #fff;
+            background: var(--teal);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.2rem;
+        }
+
+        .brand-title {
+            display: block;
+            color: var(--ink);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.08rem;
+            line-height: 1;
+        }
+
+        .brand-sub {
+            display: block;
+            margin-top: .25rem;
+            color: var(--muted);
+            font-size: .62rem;
+            font-weight: 650;
+            letter-spacing: .14em;
+            line-height: 1;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            color: rgba(20, 40, 34, .74);
+            font-size: .9rem;
+            font-weight: 550;
+        }
+
+        .nav-links a {
+            position: relative;
+            padding: .35rem .05rem;
+        }
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 1.5px;
+            background: var(--teal);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .25s ease;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links .active::after {
+            transform: scaleX(1);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: .52rem;
+            border-radius: var(--radius-pill);
+            border: 1px solid transparent;
+            padding: .72rem 1.35rem;
+            font-size: .93rem;
+            font-weight: 700;
+            line-height: 1;
+            white-space: nowrap;
+            transition: transform .22s ease, background .22s ease, border-color .22s ease, box-shadow .22s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .btn-teal {
+            color: #fff;
+            background: var(--teal);
+            box-shadow: 0 10px 24px -14px rgba(0, 121, 107, .8);
+        }
+
+        .btn-teal:hover {
+            background: var(--teal-deep);
+            box-shadow: 0 14px 28px -12px rgba(0, 121, 107, .75);
+        }
+
+        .btn-outline {
+            color: var(--ink);
+            border-color: rgba(20, 40, 34, .18);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            color: var(--teal-ink);
+            border-color: var(--teal);
+            background: rgba(0, 121, 107, .05);
+        }
+
+        .btn-light {
+            color: var(--ink);
+            background: #fff;
+            border-color: rgba(255, 255, 255, .35);
+            box-shadow: 0 12px 28px -16px rgba(0, 0, 0, .5);
+        }
+
+        .btn-ghost {
+            color: #fff;
+            background: rgba(255, 255, 255, .08);
+            border-color: rgba(255, 255, 255, .25);
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 8.8rem 0 5rem;
+            background: var(--cream);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: .45rem;
+            margin-bottom: 1.7rem;
+            color: var(--muted);
+            font-size: .82rem;
+        }
+
+        .breadcrumb span {
+            color: rgba(20, 40, 34, .72);
+            font-weight: 650;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 7fr) minmax(300px, 5fr);
+            gap: clamp(2.5rem, 7vw, 5rem);
+            align-items: center;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: .7rem;
+            margin-bottom: 1.2rem;
+            color: var(--teal-ink);
+            font-size: .74rem;
+            font-weight: 760;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 26px;
+            height: 1.5px;
+            background: currentColor;
+            opacity: .55;
+        }
+
+        .hero h1,
+        .cta h2 {
+            font-size: clamp(2rem, 4.2vw, 3rem);
+        }
+
+        .lead {
+            margin-top: 1.5rem;
+            max-width: 42rem;
+            color: var(--muted);
+            font-size: clamp(1.08rem, 1.7vw, 1.26rem);
+            line-height: 1.65;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .75rem;
+            margin-top: 2.2rem;
+        }
+
+        .photo-frame {
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+            border-radius: var(--radius-xl);
+            background: var(--sand);
+            box-shadow: var(--shadow-photo);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .content-section {
+            padding: clamp(4rem, 9vw, 7.5rem) 0;
+            background: var(--paper);
+        }
+
+        .cards {
+            width: min(100%, 64rem);
+            margin-inline: auto;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.25rem;
+        }
+
+        .card,
+        .panel {
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+        }
+
+        .card {
+            padding: 1.85rem;
+            background: #fff;
+            transition: transform .35s ease, box-shadow .35s ease, border-color .25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(0, 121, 107, .32);
+            box-shadow: var(--shadow-lift);
+        }
+
+        .icon-chip {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--teal-ink);
+            background: rgba(0, 121, 107, .09);
+            border: 1px solid rgba(0, 121, 107, .16);
+            flex: 0 0 auto;
+        }
+
+        .card h2,
+        .panel h2 {
+            margin-top: 1.15rem;
+            font-size: clamp(1.14rem, 1.7vw, 1.34rem);
+        }
+
+        .check-list {
+            display: grid;
+            gap: .65rem;
+            margin: 1rem 0 0;
+            padding: 0;
+            list-style: none;
+            color: var(--ink-soft);
+            font-size: .97rem;
+        }
+
+        .check-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: .65rem;
+        }
+
+        .check-list svg {
+            flex: 0 0 auto;
+            margin-top: .3rem;
+            color: var(--teal);
+        }
+
+        .panel {
+            width: min(100%, 64rem);
+            margin: 1.5rem auto 0;
+            padding: clamp(1.7rem, 4vw, 2rem);
+            background: var(--cream);
+        }
+
+        .panel-row {
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+        }
+
+        .panel-copy {
+            margin-top: .8rem;
+            display: grid;
+            gap: .75rem;
+            color: var(--muted);
+            line-height: 1.75;
+        }
+
+        .panel-copy .small {
+            color: var(--muted-light);
+            font-size: .92rem;
+        }
+
+        .center-cta {
+            width: min(100%, 64rem);
+            margin: 2.5rem auto 0;
+            text-align: center;
+        }
+
+        .center-cta .lead {
+            margin-inline: auto;
+        }
+
+        .center-cta .actions {
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+
+        .cta,
+        .site-footer {
+            position: relative;
+            overflow: hidden;
+            color: rgba(255, 255, 255, .78);
+            background: radial-gradient(120% 120% at 85% 0%, rgba(7, 82, 72, .85) 0%, transparent 55%),
+                linear-gradient(160deg, var(--dark), var(--dark-deep));
+        }
+
+        .cta {
+            padding: clamp(4rem, 9vw, 7.5rem) 0;
+        }
+
+        .cta h2,
+        .site-footer h3 {
+            color: #fff;
+        }
+
+        .cta .eyebrow {
+            color: var(--teal-bright);
+        }
+
+        .cta p {
+            margin-top: 1.25rem;
+            max-width: 42rem;
+            color: rgba(255, 255, 255, .75);
+            font-size: clamp(1.08rem, 2vw, 1.25rem);
+        }
+
+        .site-footer {
+            padding: 4.5rem 0 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 5fr 3fr 4fr;
+            gap: 2.5rem;
+            padding-bottom: 3rem;
+            border-bottom: 1px solid rgba(255, 255, 255, .10);
+        }
+
+        .footer-brand .brand-title {
+            color: #fff;
+        }
+
+        .footer-brand .brand-sub,
+        .footer-text,
+        .footer-list,
+        .copyright {
+            color: rgba(255, 255, 255, .60);
+        }
+
+        .footer-text {
+            margin-top: 1.35rem;
+            max-width: 24rem;
+            font-size: .95rem;
+            line-height: 1.75;
+        }
+
+        .site-footer h3 {
+            margin-bottom: 1.1rem;
+            font-family: Inter, system-ui, sans-serif;
+            font-size: .74rem;
+            font-weight: 760;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+        }
+
+        .footer-list {
+            display: grid;
+            gap: .6rem;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            font-size: .92rem;
+        }
+
+        .footer-list a:hover {
+            color: #fff;
+        }
+
+        .copyright {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            padding-top: 1.6rem;
+            font-size: .82rem;
+        }
+
+        .copyright-links {
+            display: flex;
+            gap: 1.25rem;
+        }
+
+        @media (max-width: 980px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-grid,
+            .cards,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 680px) {
+            .container {
+                width: min(100% - 1.7rem, 76rem);
+            }
+
+            .site-header {
+                padding: .65rem;
+            }
+
+            .brand-sub {
+                display: none;
+            }
+
+            .nav-pill {
+                border-radius: 24px;
+            }
+
+            .nav-pill > .btn {
+                padding-inline: .9rem;
+            }
+
+            .hero {
+                padding-top: 7.3rem;
+            }
+
+            .actions,
+            .center-cta .actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .panel-row {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="nav-pill">
+            <a href="../" class="brand" aria-label="Physio ASRAM Startseite">
+                <span class="brand-mark" aria-hidden="true">A</span>
+                <span>
+                    <span class="brand-title">Physio <span style="color: var(--teal-ink);">ASRAM</span></span>
+                    <span class="brand-sub">Nasim Hajian Asrami · Wien-Floridsdorf</span>
+                </span>
+            </a>
+            <nav class="nav-links" aria-label="Hauptnavigation">
+                <a href="../leistungen/">Leistungen</a>
+                <a href="../ueber-mich/">Über mich</a>
+                <a href="../hausbesuche/" class="active">Hausbesuche</a>
+                <a href="../termine-preise/">Termine & Preise</a>
+                <a href="../kontakt/">Kontakt</a>
+            </nav>
+            <a href="tel:+4369910482939" class="btn btn-teal">Anrufen</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <a href="../">Start</a>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m9 18 6-6-6-6"></path>
+                    </svg>
+                    <span>Hausbesuche</span>
+                </nav>
+
+                <div class="hero-grid">
+                    <div>
+                        <span class="eyebrow">Hausbesuche</span>
+                        <h1>Physiotherapie in Ihren eigenen <em>vier Wänden</em>.</h1>
+                        <p class="lead">Zusätzlich biete ich natürlich auch Hausbesuche an (nur für BVA-Versicherte in Wien 1180). Ich komme zu Ihnen nach Hause und führe die Therapie in Ihrer gewohnten Umgebung durch - individuell, bequem und ohne zusätzlichen Aufwand für Sie.</p>
+                        <div class="actions">
+                            <a href="tel:+4369910482939" class="btn btn-teal">
+                                Hausbesuch anfragen
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M5 12h14"></path>
+                                    <path d="m12 5 7 7-7 7"></path>
+                                </svg>
+                            </a>
+                            <a href="../kontakt/" class="btn btn-outline">Kontakt</a>
+                        </div>
+                    </div>
+
+                    <div class="photo-frame">
+                        <img src="../img/hausbesuch-gespraech.jpg" alt="Persönliches Gespräch bei einem Hausbesuch" width="560" height="420">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="container">
+                <div class="cards">
+                    <article class="card">
+                        <span class="icon-chip" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="6" cy="19" r="3"></circle>
+                                <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"></path>
+                                <circle cx="18" cy="5" r="3"></circle>
+                            </svg>
+                        </span>
+                        <h2>Wann ist ein Hausbesuch sinnvoll?</h2>
+                        <ul class="check-list">
+                            <li>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                                Wenn der Weg in die Praxis für Sie zu beschwerlich ist
+                            </li>
+                            <li>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                                Nach einer Operation oder bei akuten Schmerzen
+                            </li>
+                        </ul>
+                    </article>
+
+                    <article class="card">
+                        <span class="icon-chip" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path>
+                                <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                            </svg>
+                        </span>
+                        <h2>Meine Hausbesuchsleistungen umfassen</h2>
+                        <ul class="check-list">
+                            <li>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                                Physiotherapie zur Verbesserung der Beweglichkeit
+                            </li>
+                            <li>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                                Schmerztherapie und gezielte Übungen
+                            </li>
+                            <li>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                                Individuelle Betreuung für ältere Menschen oder Patientinnen und Patienten mit chronischen Erkrankungen
+                            </li>
+                        </ul>
+                    </article>
+                </div>
+
+                <section class="panel">
+                    <div class="panel-row">
+                        <span class="icon-chip" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"></path>
+                                <path d="m9 12 2 2 4-4"></path>
+                            </svg>
+                        </span>
+                        <div>
+                            <h2>Für BVA-Versicherte in Wien 1180</h2>
+                            <div class="panel-copy">
+                                <p>Hausbesuche biete ich derzeit für <strong>BVA-Versicherte in Wien 1180</strong> an. Als Vertragstherapeutin der BVAEB übernehme ich dabei die Abrechnung Ihrer Physiotherapie direkt mit der Kasse - für Sie entstehen keine zusätzlichen Kosten.</p>
+                                <p class="small">Sie sind unsicher, ob ein Hausbesuch für Sie möglich ist? Rufen Sie mich einfach unverbindlich an - wir klären das gemeinsam.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="center-cta">
+                    <p class="lead">Rufen Sie mich an oder schreiben Sie mir eine E-Mail, um einen Termin zu vereinbaren.</p>
+                    <div class="actions">
+                        <a href="tel:+4369910482939" class="btn btn-teal">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path>
+                            </svg>
+                            +43 699 10 48 29 39
+                        </a>
+                        <a href="mailto:nasimhajian@gmail.com?subject=Terminanfrage%20-%20Physio%20ASRAM" class="btn btn-outline">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path>
+                                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                            </svg>
+                            nasimhajian@gmail.com
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta">
+            <div class="container">
+                <span class="eyebrow">Termin vereinbaren</span>
+                <h2>Der Weg zu mir ist zu weit? Ich komme <em>zu Ihnen</em>.</h2>
+                <p>Hausbesuche für BVA-Versicherte in Wien 1180 - Therapie in Ihrer gewohnten Umgebung. Rufen Sie mich einfach unverbindlich an.</p>
+                <div class="actions">
+                    <a href="tel:+4369910482939" class="btn btn-light">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path>
+                        </svg>
+                        +43 699 10 48 29 39
+                    </a>
+                    <a href="../kontakt/" class="btn btn-ghost">Kontakt aufnehmen</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="../" class="brand">
+                        <span class="brand-mark" aria-hidden="true">A</span>
+                        <span>
+                            <span class="brand-title">Physio <span style="color: var(--teal-bright);">ASRAM</span></span>
+                            <span class="brand-sub">Nasim Hajian Asrami · Wien-Floridsdorf</span>
+                        </span>
+                    </a>
+                    <p class="footer-text">Professionelle Physiotherapie in Floridsdorf für Menschen jeden Alters - zur Schmerztherapie, zur Rehabilitation nach einer Operation oder zur Prävention.</p>
+                </div>
+                <div>
+                    <h3>Leistungen</h3>
+                    <ul class="footer-list">
+                        <li><a href="../leistungen/#manuelle-therapie">Manuelle Therapie</a></li>
+                        <li><a href="../leistungen/#allgemeine-physiotherapie">Allgemeine Physiotherapie</a></li>
+                        <li><a href="../leistungen/#postoperative-rehabilitation">Postoperative Rehabilitation</a></li>
+                        <li><a href="../leistungen/#schmerztherapie">Schmerztherapie</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Praxis & Kontakt</h3>
+                    <ul class="footer-list">
+                        <li><a href="../ueber-mich/">Über mich</a></li>
+                        <li><a href="../hausbesuche/">Hausbesuche</a></li>
+                        <li><a href="../termine-preise/">Termine & Preise</a></li>
+                        <li><a href="../kontakt/">Kontakt & Anfahrt</a></li>
+                        <li>Pragerstraße 6/7, 1210 Wien</li>
+                        <li><a href="tel:+4369910482939">+43 699 10 48 29 39</a></li>
+                        <li><a href="mailto:nasimhajian@gmail.com">nasimhajian@gmail.com</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2026 Nasim Hajian Asrami. Alle Rechte vorbehalten. · Pragerstraße 6/7, 1210 Wien</p>
+                <div class="copyright-links">
+                    <a href="../impressum.html">Impressum</a>
+                    <a href="../dataprivacy.html">Datenschutz</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
